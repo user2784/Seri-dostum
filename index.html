@@ -1,1 +1,124 @@
 
+
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Seri Dostum ❤️</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;background:#100e19;color:white;
+ font-family:Arial,sans-serif;min-height:100vh;
+ display:flex;justify-content:center;
+}
+.app{width:100%;max-width:430px;padding:28px 22px}
+.logo{text-align:center;margin:35px 0}
+.logo .heart{font-size:65px}
+h1{font-size:32px;margin:10px 0}
+p{color:#aaa;line-height:1.5}
+.card{
+ background:#201c2d;border:1px solid #393248;
+ border-radius:22px;padding:23px;margin-top:24px;
+}
+input{
+ width:100%;padding:16px;margin:9px 0;
+ border:1px solid #494158;border-radius:12px;
+ background:#15121e;color:white;font-size:16px;
+ outline:none;
+}
+button{
+ width:100%;padding:16px;border:0;
+ border-radius:13px;background:#ff4778;
+ color:white;font-size:17px;font-weight:bold;
+ margin-top:13px;cursor:pointer;
+}
+button.secondary{background:#383047}
+.hidden{display:none}
+.flame{text-align:center;font-size:85px;margin:20px}
+.number{text-align:center;font-size:52px;font-weight:bold}
+.friend{text-align:center;font-size:24px;color:#ff7196}
+.small{text-align:center;color:#aaa;font-size:13px}
+</style>
+</head>
+<body>
+<div class="app">
+
+<div class="logo">
+ <div class="heart">❤️‍🔥</div>
+ <h1>Seri Dostum</h1>
+ <p>Dostluğunuzun serisini koruyun!</p>
+</div>
+
+<div id="register" class="card">
+ <h2>Hesabını oluştur</h2>
+ <p>Arkadaşınla serüvene başla.</p>
+ <input id="username" placeholder="Kullanıcı adın">
+ <input id="friend" placeholder="En yakın arkadaşının adı">
+ <button onclick="start()">Serimizi başlat ❤️</button>
+</div>
+
+<div id="dashboard" class="hidden">
+ <div class="card">
+  <p class="small">SENİN DOSTLUK SERİN</p>
+  <div class="flame">🔥</div>
+  <div class="number" id="count">0</div>
+  <p class="small">GÜNLÜK SERİ</p>
+  <div class="friend" id="friendName"></div>
+  <p class="small" id="welcome"></p>
+ </div>
+
+ <div class="card">
+  <h2>Serini koru!</h2>
+  <p>Bugün arkadaşınla serinizi devam ettirmeyi unutma.</p>
+  <button onclick="keep()">🔥 Bugünün serisini koru</button>
+  <p class="small" id="status"></p>
+  <button class="secondary" onclick="logout()">Çıkış yap</button>
+ </div>
+</div>
+
+</div>
+<script>
+let data=JSON.parse(localStorage.getItem("seriDostum")||"null");
+
+function show(){
+ if(data){
+  document.getElementById("register").classList.add("hidden");
+  document.getElementById("dashboard").classList.remove("hidden");
+  document.getElementById("count").textContent=data.count;
+  document.getElementById("friendName").textContent="❤️ "+data.friend;
+  document.getElementById("welcome").textContent="Hoş geldin "+data.user;
+  document.getElementById("status").textContent=
+   data.last===new Date().toDateString()?"Bugünkü serin korundu! ❤️":"Bugün serini koruyabilirsin.";
+ }
+}
+function start(){
+ let user=document.getElementById("username").value.trim();
+ let friend=document.getElementById("friend").value.trim();
+ if(!user||!friend){alert("İki alanı da doldur!");return}
+ data={user,friend,count:0,last:""};
+ localStorage.setItem("seriDostum",JSON.stringify(data));
+ show();
+}
+function keep(){
+ let today=new Date().toDateString();
+ if(data.last===today){alert("Bugünkü serini zaten korudun! ❤️");return}
+ let yesterday=new Date();
+ yesterday.setDate(yesterday.getDate()-1);
+ if(data.last===yesterday.toDateString()){data.count++}
+ else if(!data.last){data.count=1}
+ else{data.count=1}
+ data.last=today;
+ localStorage.setItem("seriDostum",JSON.stringify(data));
+ show();
+}
+function logout(){
+ data=null;
+ localStorage.removeItem("seriDostum");
+ location.reload();
+}
+show();
+</script>
+</body>
+</html>
